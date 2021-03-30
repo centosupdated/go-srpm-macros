@@ -1,13 +1,10 @@
-%global commit        e2fc0f50fafe52ff3cbc7820f13c16a3b5d4af0d
-%global shortcommit   %(c=%{commit}; echo ${c:0:7})
-
 Name:           go-srpm-macros
 Version:        2
-Release:        16%{?dist}
+Release:        17%{?dist}
 Summary:        RPM macros for building Golang packages for various architectures
 Group:          Development/Libraries
 License:        GPLv3+
-Source0:        https://github.com/gofed/go-macros/archive/%{commit}/go-macros-%{shortcommit}.tar.gz
+Source0:        macros.go-srpm
 BuildArch:      noarch
 # for install command
 BuildRequires:  coreutils
@@ -17,25 +14,24 @@ The package provides macros for building projects in Go
 on various architectures.
 
 %prep
-%setup -q -n go-macros-%{commit}
+# nothing to prep
 
 %build
 # nothing to build, just for hooks
 
 %install
-install -m 644 -D rpm/macros.d/macros.go-srpm %{buildroot}%{_rpmconfigdir}/macros.d/macros.go-srpm
-%if 0%{?fedora} < 29
-# Use macros.forge222 so it does not conflict with macros.forge from the redhat-rpm-config
-install -m 644 -D rpm/macros.d/macros.forge %{buildroot}%{_rpmconfigdir}/macros.d/macros.forge222
-%endif
+install -m 644 -D %{SOURCE0} %{buildroot}%{_rpmconfigdir}/macros.d/macros.go-srpm
 
 %files
 %{_rpmconfigdir}/macros.d/macros.go-srpm
-%if 0%{?fedora} < 29
-%{_rpmconfigdir}/macros.d/macros.forge222
-%endif
 
 %changelog
+* Fri Jan 15 11:32:45 CET 2021 Alejandro Sáez <asm@redhat.com> - 2-17
+- Add and update the go-compiler functionality (gobuild macro)
+- Deprecate ix86
+- Update Source0
+- Resolves: rhbz#1905383
+
 * Mon Mar 05 2018 Jan Chaloupka <jchaloup@redhat.com> - 2-16
 - Switch to upstream tarball (2nd attempt)
 
